@@ -1,0 +1,8 @@
+BookID,Title,Author,ISBN,Publisher,Year,Category,Edition
+BK101,Python Programming,John Smith,9780132350884,Pearson,2023,Programming,2
+BK102,Python Programing,John Smith,9780132350884,Pearson,2023,Programming,2
+BK103,Database Systems,,12345,Oxford,2028,Database,1
+BK104,Java Fundamentals,James Gosling,9780132350884,Pearson,2022,Programming,1
+BK105,Operating Systems,William Stallings,9780132339911,Pearson,2021,Computer Science,3
+BK106,Operating Systems,William Stallings,9780132339911,Pearson,2021,Computer Science,3
+BK107,Computer Networks,Andrew Tanenbaum,9780132126953,Pearson,2020,Networking,5
