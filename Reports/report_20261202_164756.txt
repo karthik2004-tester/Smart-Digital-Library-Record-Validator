@@ -1,0 +1,66 @@
+=======================================================
+SMART DIGITAL LIBRARY RECORD VALIDATION REPORT
+=======================================================
+Generated: Wed Dec 02 16:47:56 2026
+Total records: 7
+
+1. RECORD VALIDATION
+
+Book ID: BK101
+Title: Python Programming
+Quality score: 60/100
+No basic validation errors
+
+Book ID: BK102
+Title: Python Programing
+Quality score: 60/100
+No basic validation errors
+
+Book ID: BK103
+Title: Database Systems
+Quality score: 45/100
+  [ERROR] Missing Edition
+  [ERROR] Invalid ISBN checksum or format
+  [ERROR] Publication year is not numeric
+  [SUGGESTION] Verify ISBN using original book
+
+Book ID: BK104
+Title: Java Fundamentals
+Quality score: 60/100
+No basic validation errors
+
+Book ID: BK105
+Title: Operating Systems
+Quality score: 55/100
+  [ERROR] Invalid ISBN checksum or format
+  [SUGGESTION] Verify ISBN using original book
+
+Book ID: BK106
+Title: Operating Systems
+Quality score: 55/100
+  [ERROR] Invalid ISBN checksum or format
+  [SUGGESTION] Verify ISBN using original book
+
+Book ID: BK107
+Title: Computer Networks
+Quality score: 100/100
+No basic validation errors
+
+2. EXACT DUPLICATES
+Duplicate candidates: BK105 BK106 
+
+3. NEAR DUPLICATES
+BK105 <-> BK106 | Similarity: 100.00%
+
+4. ISBN CONFLICTS
+Conflict: BK101 and BK102 | ISBN: 9780132350884
+Conflict: BK101 and BK104 | ISBN: 9780132350884
+Conflict: BK102 and BK104 | ISBN: 9780132350884
+
+5. COLLECTION SUMMARY
+Exact duplicate pairs/groups found: 1
+Near-duplicate pairs: 1
+ISBN conflict pairs: 3
+Overall quality score: 62.14/100
+Collection status: Needs improvement
+=======================================================

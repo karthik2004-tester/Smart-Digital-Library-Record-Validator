@@ -5,6 +5,29 @@
 #include <ctype.h>
 #include <time.h>
 
+/*
+========================================================
+ SMART DIGITAL LIBRARY RECORD VALIDATOR
+ TIME AND SPACE COMPLEXITY ANALYSIS
+========================================================
+
+Time Complexity:
+O(n^2 * W^2 * L)
+
+Space Complexity:
+O(n * L + W * L)
+
+Where:
+n = Number of book records
+L = Maximum length of a text field
+W = Maximum number of words in a title
+
+The program compares book records pairwise to identify
+exact duplicates, near duplicates and ISBN conflicts.
+
+========================================================
+*/
+
 #define MAX_BOOKS 500
 #define MAX_FIELD 256
 #define MAX_WORDS 100
@@ -25,6 +48,10 @@ IssueList issues[MAX_BOOKS];
 int scores[MAX_BOOKS];
 int bookCount = 0;
 
+
+/* Time Complexity: O(L)
+   Space Complexity: O(1) */
+
 void trim(char text[]) {
     int start = 0;
     int end = (int)strlen(text) - 1;
@@ -42,6 +69,10 @@ void trim(char text[]) {
         memmove(text, text + start, strlen(text + start) + 1);
     }
 }
+
+
+/* Time Complexity: O(L)
+   Space Complexity: O(L) */
 
 void normalize(char text[]) {
     int i;
@@ -69,6 +100,10 @@ void normalize(char text[]) {
     strcpy(text, temp);
 }
 
+
+/* Time Complexity: O(L)
+   Space Complexity: O(L) */
+
 void cleanISBN(char isbn[]) {
     char temp[MAX_FIELD];
     int i, j = 0;
@@ -82,6 +117,10 @@ void cleanISBN(char isbn[]) {
     temp[j] = '\0';
     strcpy(isbn, temp);
 }
+
+
+/* Time Complexity: O(L)
+   Space Complexity: O(L) */
 
 int validISBN(char value[]) {
     char isbn[MAX_FIELD];
@@ -126,6 +165,10 @@ int validISBN(char value[]) {
 
     return 0;
 }
+
+
+/* Time Complexity: O(n * L)
+   Space Complexity: O(n * L) */
 
 int loadRecords(char path[]) {
     FILE *file = fopen(path, "r");
@@ -178,6 +221,10 @@ int loadRecords(char path[]) {
     return 1;
 }
 
+
+/* Time Complexity: O(L)
+   Space Complexity: O(L) */
+
 void addIssue(int index, char message[]) {
     if (issues[index].count < 12) {
         strcpy(
@@ -188,6 +235,10 @@ void addIssue(int index, char message[]) {
         issues[index].count++;
     }
 }
+
+
+/* Time Complexity: O(L)
+   Space Complexity: O(L) */
 
 void validateRecord(int index) {
     int i;
@@ -237,6 +288,10 @@ void validateRecord(int index) {
     }
 }
 
+
+/* Time Complexity: O(L)
+   Space Complexity: O(L) */
+
 int exactDuplicate(int a, int b) {
     char title1[MAX_FIELD], title2[MAX_FIELD];
     char author1[MAX_FIELD], author2[MAX_FIELD];
@@ -260,6 +315,10 @@ int exactDuplicate(int a, int b) {
         && strcmp(author1, author2) == 0
         && strcmp(isbn1, isbn2) == 0;
 }
+
+
+/* Time Complexity: O(W^2 * L)
+   Space Complexity: O(W * L) */
 
 int tokenize(char text[], char words[MAX_WORDS][MAX_FIELD]) {
     char copy[MAX_FIELD];
@@ -300,6 +359,10 @@ int tokenize(char text[], char words[MAX_WORDS][MAX_FIELD]) {
     return count;
 }
 
+
+/* Time Complexity: O(W^2 * L)
+   Space Complexity: O(W * L) */
+
 double jaccard(char first[], char second[]) {
     char a[MAX_WORDS][MAX_FIELD];
     char b[MAX_WORDS][MAX_FIELD];
@@ -329,6 +392,10 @@ double jaccard(char first[], char second[]) {
     return (double)intersection / unionCount;
 }
 
+
+/* Time Complexity: O(L)
+   Space Complexity: O(L) */
+
 int sameAuthor(int a, int b) {
     char first[MAX_FIELD];
     char second[MAX_FIELD];
@@ -341,6 +408,10 @@ int sameAuthor(int a, int b) {
 
     return first[0] != '\0' && strcmp(first, second) == 0;
 }
+
+
+/* Time Complexity: O(L)
+   Space Complexity: O(L) */
 
 int hasConflict(int a, int b) {
     char isbn1[MAX_FIELD], isbn2[MAX_FIELD];
@@ -371,6 +442,10 @@ int hasConflict(int a, int b) {
     return strcmp(title1, title2) != 0
         || strcmp(author1, author2) != 0;
 }
+
+
+/* Time Complexity: O(n^2 * W^2 * L)
+   Space Complexity: O(W * L) Auxiliary Space */
 
 void calculateScores() {
     int i, j;
@@ -431,6 +506,10 @@ void calculateScores() {
     }
 }
 
+
+/* Time Complexity: O(L)
+   Space Complexity: O(L) */
+
 void printSuggestions(FILE *out, int index) {
     int j;
 
@@ -472,6 +551,10 @@ void printSuggestions(FILE *out, int index) {
         }
     }
 }
+
+
+/* Time Complexity: O(n^2 * W^2 * L)
+   Space Complexity: O(W * L) Auxiliary Space */
 
 void printReport(FILE *out) {
     int i, j;
@@ -612,6 +695,10 @@ void printReport(FILE *out) {
     fprintf(out, "=======================================================\n");
 }
 
+
+/* Time Complexity: O(n^2 * W^2 * L)
+   Space Complexity: O(1) Auxiliary Space */
+
 void saveReport() {
     char reportPath[512];
     char historyPath[512];
@@ -652,6 +739,12 @@ void saveReport() {
     printf("Report saved: %s\n", reportPath);
 }
 
+
+/* Time Complexity: O(H)
+   Space Complexity: O(1)
+
+   H = Size of history file */
+
 void viewHistory() {
     FILE *file = fopen("History/validation_history.txt", "r");
     char line[1024];
@@ -667,6 +760,13 @@ void viewHistory() {
 
     fclose(file);
 }
+
+
+/* Time Complexity: O(n^2 * W^2 * L) per validation
+   Space Complexity: O(1) Auxiliary Space
+
+   Note: The stored records require O(n * L) space.
+*/
 
 int main() {
     int choice;
